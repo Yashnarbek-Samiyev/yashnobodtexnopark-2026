@@ -299,6 +299,11 @@ body, html {
     transform: translateY(0);
 }
 
+.dropdowns-group .services-dropdown:last-child .services-dropdown-content {
+    left: auto;
+    right: 0;
+}
+
 .service-item {
     padding: 10px 20px;
     font-size: 0.88rem;

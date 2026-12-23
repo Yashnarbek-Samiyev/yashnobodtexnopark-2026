@@ -47,7 +47,7 @@ const dashboardData = {
         contactedCount: 600,
         appliedCount: null,
         newResidents: 14,
-        jobsCreated: 1331,
+        jobsCreated: 1844,
         totalProduction: 1299.4,
         domesticSales: 961.4,
         exportSales: 338.0,
@@ -629,6 +629,45 @@ const residentsData = [
     }
 ];
 
+// === Кўргазмалар ва InnoWeek.uz–2026 натижалари ===
+const exhibitionsData = [
+    {
+        name: "Кўргазмаларда иштирок: 8 та (6 республика, 2 халқаро)",
+        icon: "presentation",
+        desc: "2026-йилда технопарк резидентлари томонидан 6 та республика ва 2 та халқаро кўргазмада иштирок этилди.\n• Намойиш этилган лойиҳа ва маҳсулотлар: 18 та\n• Потенциал ҳамкорлар билан музокаралар: 150+\n• Дастлабки ҳамкорлик келишувлари: 12 та"
+    },
+    {
+        name: "“InnoWeek.uz–2026”: 28 та резидент (53,8%) · 16 та ҳужжат",
+        icon: "award",
+        desc: "“InnoWeek.uz–2026” халқаро инновацион ғоялар ҳафталиги доирасида 28 та резидентнинг (жами резидентларнинг 53,8%) инновацион лойиҳалари намойиш этилиб, жами 16 та ҳужжат имзоланди:\n• Маҳаллий корхоналар билан олди-сотди шартномалари (12 та): 1 601,5 млн сўм\n• Хитой компанияси билан халқаро ҳамкорлик шартномаси (1 та): 5 млн $\n• Таълим муассасалари билан меморандумлар: 2 та\n• Россияда ишлаб чиқариш лойиҳаси бўйича уч томонлама келишув: 1 та"
+    },
+    {
+        name: "Маҳаллий олди-сотди шартномалари: 12 та (1 601,5 млн сўм)",
+        icon: "file-check",
+        desc: "“InnoWeek.uz–2026” доирасида маҳаллий корхоналар билан умумий қиймати 1 601,5 млн сўмлик 12 та олди-сотди шартномаси имзоланди."
+    },
+    {
+        name: "Хитой компанияси билан шартнома: 1 та (5 млн $)",
+        icon: "globe",
+        desc: "“InnoWeek.uz–2026” доирасида Хитой компанияси билан қиймати 5 млн АҚШ долларига тенг халқаро ҳамкорлик шартномаси имзоланди."
+    },
+    {
+        name: "Таълим меморандумлари (2 та) ва Россия билан келишув (1 та)",
+        icon: "handshake",
+        desc: "“InnoWeek.uz–2026” доирасида:\n• Таълим муассасалари билан 2 та меморандум имзоланди.\n• Россияда ишлаб чиқариш лойиҳасини амалга ошириш бўйича 1 та уч томонлама келишув имзоланди."
+    },
+    {
+        name: "“Тармоқ – корхона – олийгоҳ”: 1 570 нафар талаба",
+        icon: "graduation-cap",
+        desc: "“Тармоқ – корхона – олийгоҳ” ҳамкорлиги дастури доирасида 1 570 нафар талаба учун технопарк ҳудудида амалий таништирув дарслари ташкил этилди."
+    },
+    {
+        name: "Онлайн ва офлайн тадбирлар: 8 та (120+ иштирокчи)",
+        icon: "users",
+        desc: "Инновацион фаолиятни ривожлантириш ва рақамли трансформация жараёнларини қўллаб-қувватлаш мақсадида 8 та онлайн ва офлайн тадбир ташкил этилиб, уларда 120 нафардан ортиқ тадбиркор ва стартапчилар иштирок этди."
+    }
+];
+
 window.addEventListener('DOMContentLoaded', () => {
     // Renderni bajarish (Rezidentlar menyusi)
     const resContainer = document.getElementById('residents-dropdown-content');
@@ -639,6 +678,18 @@ window.addEventListener('DOMContentLoaded', () => {
             el.innerHTML = `<span class="service-index">${index + 1}.</span> <div class="service-name">${r.name}</div>`;
             el.onclick = () => openModal(r.name, r.icon, r.desc);
             resContainer.appendChild(el);
+        });
+    }
+
+    // Renderni bajarish (Ko'rgazmalar va InnoWeek menyusi)
+    const exhContainer = document.getElementById('exhibitions-dropdown-content');
+    if (exhContainer) {
+        exhibitionsData.forEach((item, index) => {
+            const el = document.createElement('div');
+            el.className = 'service-item';
+            el.innerHTML = `<span class="service-index">${index + 1}.</span> <div class="service-name">${item.name}</div>`;
+            el.onclick = () => openModal(item.name, item.icon, item.desc);
+            exhContainer.appendChild(el);
         });
     }
 
