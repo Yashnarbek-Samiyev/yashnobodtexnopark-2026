@@ -309,13 +309,26 @@ function switchYear(year) {
 /**
  * Modal Logic for Sectors
  */
-function openModal(name, icon, desc) {
+function openModal(name, icon, desc, imageUrl = null) {
     const modal = document.getElementById('sector-modal');
     document.getElementById('modal-desc').innerText = desc;
-    
+
+    const imgWrap = document.getElementById('modal-image-wrap');
+    const imgEl = document.getElementById('modal-image');
+    if (imgWrap && imgEl) {
+        if (imageUrl) {
+            imgEl.src = imageUrl;
+            imgEl.alt = name;
+            imgWrap.style.display = 'block';
+        } else {
+            imgEl.src = '';
+            imgWrap.style.display = 'none';
+        }
+    }
+
     const titleGroup = document.getElementById('modal-title-group');
     titleGroup.innerHTML = `<i data-lucide="${icon}"></i><h3 id="modal-title">${name}</h3>`;
-    
+
     lucide.createIcons();
     modal.classList.add('active');
 }
@@ -510,6 +523,7 @@ const residentsData = [
     {
         name: "“ISTAL” МЧЖ",
         icon: "thermometer",
+        image: "https://yait.uz/media/cache/7d/8c/7d8c09a646738fe3ed921834f1dc2f28.jpg",
         desc: "Ҳудуд: Тошкент шаҳар | Соҳа: Коммунал хизматлар\nЛойиҳа: Иссиқлик энергетикасининг инновацион ечимлари.\nМаҳсулот: Иссиқлик энергетикаси ускуналари\nСТИР: 200527287 | Комиссия баёни: №7-18.12.2025\nМанзил: Тошкент шаҳар, Бектемир тумани, Олтинтопган кўчаси, 12-уй\nИмтиёзлар: Солиқ ва божхона имтиёзлари"
     },
     {
@@ -565,11 +579,13 @@ const residentsData = [
     {
         name: "“Dovon” МЧЖ",
         icon: "flask-conical",
+        image: "https://yait.uz/media/cache/77/0a/770ae481decb55a13f9e4b078ef30a08.jpg",
         desc: "Ҳудуд: Тошкент шаҳар | Соҳа: Кимё технология\nЛойиҳа: Нанотехнология асосида инновацион полимер плёнка технологиялари.\nМаҳсулот: Нано-композит асосидаги “ақлли плёнка”\nСТИР: 200642042 | Комиссия баёни: №7-18.12.2025\nМанзил: Тошкент шаҳар, Сергели тумани, Сўғдиёна, Бағрикенг кўчаси, 2-уй\nИмтиёзлар: Солиқ ва божхона имтиёзлари"
     },
     {
         name: "“Big Bag Production” МЧЖ",
         icon: "package",
+        image: "https://yait.uz/media/cache/23/84/23844ad5116b540f7073f87356699f8d.jpg",
         desc: "Ҳудуд: Тошкент шаҳар | Соҳа: Кимё технология\nЛойиҳа: Инновацион полипропилен қоплар, кўп филаментли иплар ва қуёшдан ҳимоя қилувчи тўрларни ишлаб чиқариш.\nМаҳсулот: Экологик тоза полипропилен қоплар\nСТИР: 303109334 | Комиссия баёни: №2-19.03.2026\nМанзил: Тошкент шаҳар, Сергели тумани, Нилуфар кўчаси, 77-уй\nИмтиёзлар: Солиқ ва божхона имтиёзлари"
     },
     {
@@ -634,36 +650,43 @@ const exhibitionsData = [
     {
         name: "Кўргазмаларда иштирок: 8 та (6 республика, 2 халқаро)",
         icon: "presentation",
+        image: "https://yait.uz/media/cache/12/2f/122f445c84a626f336865d9902bdb0fd.jpg",
         desc: "2026-йилда технопарк резидентлари томонидан 6 та республика ва 2 та халқаро кўргазмада иштирок этилди.\n• Намойиш этилган лойиҳа ва маҳсулотлар: 18 та\n• Потенциал ҳамкорлар билан музокаралар: 150+\n• Дастлабки ҳамкорлик келишувлари: 12 та"
     },
     {
         name: "“InnoWeek.uz–2026”: 28 та резидент (53,8%) · 16 та ҳужжат",
         icon: "award",
+        image: "https://yait.uz/media/cache/e2/40/e240630db8f663fc268a1c9c4958d139.jpg",
         desc: "“InnoWeek.uz–2026” халқаро инновацион ғоялар ҳафталиги доирасида 28 та резидентнинг (жами резидентларнинг 53,8%) инновацион лойиҳалари намойиш этилиб, жами 16 та ҳужжат имзоланди:\n• Маҳаллий корхоналар билан олди-сотди шартномалари (12 та): 1 601,5 млн сўм\n• Хитой компанияси билан халқаро ҳамкорлик шартномаси (1 та): 5 млн $\n• Таълим муассасалари билан меморандумлар: 2 та\n• Россияда ишлаб чиқариш лойиҳаси бўйича уч томонлама келишув: 1 та"
     },
     {
         name: "Маҳаллий олди-сотди шартномалари: 12 та (1 601,5 млн сўм)",
         icon: "file-check",
+        image: "https://yait.uz/media/cache/15/d0/15d051ad963df4aa9811c5b748bc0328.jpg",
         desc: "“InnoWeek.uz–2026” доирасида маҳаллий корхоналар билан умумий қиймати 1 601,5 млн сўмлик 12 та олди-сотди шартномаси имзоланди."
     },
     {
         name: "Хитой компанияси билан шартнома: 1 та (5 млн $)",
         icon: "globe",
+        image: "https://yait.uz/media/cache/5a/a0/5aa05a947a82cf2e6d5d49620018c7d2.jpg",
         desc: "“InnoWeek.uz–2026” доирасида Хитой компанияси билан қиймати 5 млн АҚШ долларига тенг халқаро ҳамкорлик шартномаси имзоланди."
     },
     {
         name: "Таълим меморандумлари (2 та) ва Россия билан келишув (1 та)",
         icon: "handshake",
-        desc: "“InnoWeek.uz–2026” доирасида:\n• Таълим муассасалари билан 2 та меморандум имзоланди.\n• Россияда ишлаб чиқариш лойиҳасини амалга ошириш бўйича 1 та уч томонлама келишув имзоланди."
+        image: "https://yait.uz/media/cache/f5/32/f53270a44c2dac6b98898a83603067ce.jpg",
+        desc: "“InnoWeek.uz–2026” доирасида:\n• Таълим муассасасалари билан 2 та меморандум имзоланди.\n• Россияда ишлаб чиқариш лойиҳасини амалга ошириш бўйича 1 та уч томонлама келишув имзоланди."
     },
     {
         name: "“Тармоқ – корхона – олийгоҳ”: 1 570 нафар талаба",
         icon: "graduation-cap",
+        image: "https://yait.uz/media/cache/f6/3d/f63d122013785dc4f4d9269536f48190.jpg",
         desc: "“Тармоқ – корхона – олийгоҳ” ҳамкорлиги дастури доирасида 1 570 нафар талаба учун технопарк ҳудудида амалий таништирув дарслари ташкил этилди."
     },
     {
         name: "Онлайн ва офлайн тадбирлар: 8 та (120+ иштирокчи)",
         icon: "users",
+        image: "https://yait.uz/media/cache/49/43/4943afd862c1aa710ab7fb48a9389122.jpg",
         desc: "Инновацион фаолиятни ривожлантириш ва рақамли трансформация жараёнларини қўллаб-қувватлаш мақсадида 8 та онлайн ва офлайн тадбир ташкил этилиб, уларда 120 нафардан ортиқ тадбиркор ва стартапчилар иштирок этди."
     }
 ];
@@ -675,8 +698,9 @@ window.addEventListener('DOMContentLoaded', () => {
         residentsData.forEach((r, index) => {
             const el = document.createElement('div');
             el.className = 'service-item';
-            el.innerHTML = `<span class="service-index">${index + 1}.</span> <div class="service-name">${r.name}</div>`;
-            el.onclick = () => openModal(r.name, r.icon, r.desc);
+            const imgBadge = r.image ? `<i data-lucide="image" class="has-img-icon"></i>` : '';
+            el.innerHTML = `<span class="service-index">${index + 1}.</span> <div class="service-name">${r.name}</div>${imgBadge}`;
+            el.onclick = () => openModal(r.name, r.icon, r.desc, r.image || null);
             resContainer.appendChild(el);
         });
     }
@@ -687,8 +711,9 @@ window.addEventListener('DOMContentLoaded', () => {
         exhibitionsData.forEach((item, index) => {
             const el = document.createElement('div');
             el.className = 'service-item';
-            el.innerHTML = `<span class="service-index">${index + 1}.</span> <div class="service-name">${item.name}</div>`;
-            el.onclick = () => openModal(item.name, item.icon, item.desc);
+            const imgBadge = item.image ? `<i data-lucide="image" class="has-img-icon"></i>` : '';
+            el.innerHTML = `<span class="service-index">${index + 1}.</span> <div class="service-name">${item.name}</div>${imgBadge}`;
+            el.onclick = () => openModal(item.name, item.icon, item.desc, item.image || null);
             exhContainer.appendChild(el);
         });
     }
