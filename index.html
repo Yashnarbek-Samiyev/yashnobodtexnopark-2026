@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Яшнобод инновация технопарки | 2025 Сарҳисоби</title>
-    <link rel="stylesheet" href="style.css?v=2026.38">
+    <link rel="stylesheet" href="style.css?v=2026.40">
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,9 +46,25 @@
 
             <!-- Band 3: Controls -->
             <div class="header-band-controls">
-                <div class="year-selector">
-                    <button class="year-btn active" onclick="switchYear(2025)">2025</button>
-                    <button class="year-btn" onclick="switchYear(2026)">2026</button>
+                <div class="controls-left-group">
+                    <div class="year-selector">
+                        <button class="year-btn active" onclick="switchYear(2025)">2025</button>
+                        <button class="year-btn" onclick="switchYear(2026)">2026</button>
+                    </div>
+
+                    <div class="header-links-group">
+                        <a href="https://yait.uz" target="_blank" rel="noopener noreferrer" class="services-dropdown-btn header-link-btn" title="“Яшнобод” инновация технопарки расмий веб-сайти">
+                            <i data-lucide="globe"></i>
+                            <span>Расмий веб-сайт</span>
+                            <i data-lucide="external-link" class="link-ext-icon"></i>
+                        </a>
+                        <a href="https://glotr.uz/company/38653/" target="_blank" rel="noopener noreferrer" class="services-dropdown-btn header-link-btn glotr-link-btn" title="Glotr.uz платформасида резидентлар маҳсулотлари">
+                            <i data-lucide="shopping-bag"></i>
+                            <span class="glotr-btn-text">Технопарк резидентлари маҳсулотларини тарғиб қилиш</span>
+                            <span class="glotr-badge">Glotr.uz</span>
+                            <i data-lucide="external-link" class="link-ext-icon"></i>
+                        </a>
+                    </div>
                 </div>
 
                 <div class="dropdowns-group">
@@ -97,7 +113,7 @@
                     <div class="card-body">
                         <div class="main-stat">
                             <p>Жами резидентлар</p>
-                            <h2><span id="total-residents">38</span><span class="stat-suffix">та</span> <span id="residents-growth-badge" class="growth-badge" style="display:none;"><i data-lucide="trending-up" style="width:16px; height:16px; margin-right:6px;"></i>+6</span></h2>
+                            <h2><span id="total-residents">38</span><span class="stat-suffix">та</span> <span id="residents-growth-badge" class="growth-badge" style="display:none;"><i data-lucide="trending-up" style="width:16px; height:16px; margin-right:6px;"></i>+14</span></h2>
                         </div>
                     </div>
                     <div class="sub-stats">
@@ -105,7 +121,7 @@
                             <span class="label">Музокара ўтказилган тадбиркорлар</span>
                             <span class="value"><span id="contacted-count">800</span><span class="stat-suffix-sm">та</span></span>
                         </div>
-                        <div class="sub-stat-item">
+                        <div class="sub-stat-item" id="applied-row">
                             <span class="label">Қабул қилинган аризалар</span>
                             <span class="value"><span id="applied-count">40</span><span class="stat-suffix-sm">та</span></span>
                         </div>
@@ -259,7 +275,7 @@
         </div>
     </main>
 
-    <script src="script.js?v=2026.38"></script>
+    <script src="script.js?v=2026.40"></script>
     <script>
         lucide.createIcons();
     </script>
