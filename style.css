@@ -1050,6 +1050,7 @@ body, html {
     color: #334155;
     line-height: 1.6;
     font-weight: 500;
+    white-space: pre-line;
 }
 
 /* =========================================================
@@ -1109,58 +1110,197 @@ body, html {
         overflow: visible;
         height: auto;
         flex: none;
+        padding: 12px;
+        gap: 12px;
     }
 
     .header-band-logos {
-        flex-direction: column;
-        gap: 15px;
-        text-align: center;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px 14px;
+        text-align: left;
     }
-    
-    .logo-group { flex-direction: column; gap: 8px; }
+
+    .logo-group {
+        flex-direction: row;
+        gap: 8px;
+    }
+    .header-logo {
+        height: 40px;
+        min-height: 36px;
+    }
+    .logo-caption-main { font-size: 0.95rem; }
+    .logo-caption-top { font-size: 0.62rem; letter-spacing: 0.8px; }
     .header-logo-divider { display: none; }
-    
+
+    .header-band-title {
+        padding: 10px 14px;
+    }
+    .header-band-title h2 {
+        font-size: 0.92rem;
+        line-height: 1.35;
+        letter-spacing: 0.4px;
+    }
+
     .header-band-controls {
         flex-direction: column;
-        gap: 12px;
+        gap: 10px;
+        padding: 10px 14px;
     }
 
     .controls-left-group,
     .header-links-group {
         width: 100%;
+        flex-direction: column;
         justify-content: center;
+        gap: 8px;
+    }
+
+    .year-selector {
+        width: 100%;
+        justify-content: center;
+    }
+    .year-btn {
+        flex: 1;
+        text-align: center;
+    }
+
+    .header-link-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 14px;
+        font-size: 0.85rem;
+        white-space: normal;
+        text-align: center;
     }
 
     .glotr-btn-text {
         white-space: normal;
         text-align: center;
     }
-    
-    .dropdowns-group { 
-        width: 100%; 
-        justify-content: center; 
+
+    .dropdowns-group {
+        width: 100%;
+        justify-content: center;
         flex-direction: column;
+        gap: 8px;
     }
-    
-    .dropdown-text { max-width: 150px; text-transform: none; }
-    
+
+    .services-dropdown {
+        width: 100%;
+    }
+    .services-dropdown-btn {
+        width: 100%;
+        justify-content: space-between;
+        padding: 10px 14px;
+        font-size: 0.85rem;
+    }
+    .dropdown-text {
+        max-width: none;
+        white-space: normal;
+        text-align: left;
+        flex: 1;
+        text-transform: none;
+    }
+
+    .services-dropdown-content,
+    .dropdowns-group .services-dropdown:last-child .services-dropdown-content {
+        min-width: 0;
+        width: 100%;
+        max-width: 100%;
+        left: 0;
+        right: 0;
+        max-height: 55vh;
+    }
+    .service-item {
+        padding: 10px 14px;
+        font-size: 0.84rem;
+    }
+
     .stats-grid {
         grid-template-columns: 1fr;
         grid-auto-rows: auto;
+        gap: 12px;
     }
-    
+
     .residents-card, .grid-column-wrapper, .grid-column-wrapper:last-child {
         grid-column: span 1;
         grid-row: auto;
+        height: auto !important;
+        gap: 12px;
     }
-    
+
+    .glass-card {
+        padding: 16px;
+        border-radius: 14px;
+        gap: 12px;
+    }
+
+    .sectors-list {
+        max-height: none;
+        gap: 8px;
+    }
+
+    .growth-badge {
+        font-size: 0.85rem;
+        padding: 4px 10px;
+        margin-left: 8px;
+    }
+
+    .sub-stat-item {
+        padding: 10px 12px;
+        font-size: 0.85rem;
+        gap: 8px;
+    }
+
+    .country-pill {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+
+    .main-service-row {
+        padding: 10px 12px;
+    }
+
     .jobs-illustration-box {
-        display: none; /* Hide large illustrations on narrow phones to save space */
+        display: none;
     }
-    
+
     .services-main-list {
-        max-height: none; /* Auto-expand */
+        max-height: none;
     }
-    
+
     .news-ticker-container { min-height: 48px; }
+
+    .modal-content {
+        width: 94vw;
+        max-height: 85vh;
+        overflow-y: auto;
+        padding: 18px;
+    }
+
+    .dashboard-footer {
+        padding: 12px 14px;
+        font-size: 0.78rem;
+    }
+}
+
+/* 5. SMALL PHONE */
+@media (max-width: 480px) {
+    .header-band-logos {
+        flex-direction: column;
+        text-align: center;
+    }
+    .logo-group {
+        flex-direction: column;
+        gap: 6px;
+    }
+    .sectors-list {
+        grid-template-columns: 1fr;
+    }
+    .main-stat h2 {
+        font-size: 1.9rem !important;
+    }
 }
