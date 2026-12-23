@@ -133,22 +133,22 @@ body, html {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.8vh 2vw;
-    gap: 12px;
+    padding: 0.8vh 1.5vw;
+    gap: 8px;
     flex-wrap: wrap;
 }
 
 .controls-left-group {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     flex-wrap: wrap;
 }
 
 .header-links-group {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
 }
 
@@ -176,8 +176,9 @@ body, html {
 
 .dropdowns-group {
     display: flex;
-    gap: 12px;
+    gap: 8px;
     align-items: center;
+    flex-wrap: wrap;
 }
 
 /* Services Dropdown */
@@ -186,28 +187,33 @@ body, html {
     display: inline-block;
 }
 
+.services-dropdown.open {
+    z-index: 1001;
+}
+
 .services-dropdown-btn {
     background: rgba(255, 255, 255, 0.05); /* Same as year-selector bg */
     border: 1px solid var(--header-border);
     color: var(--header-text-dim);
-    padding: 8px 16px;
+    padding: 7px 13px;
     border-radius: 30px;
-    font-size: 0.95rem;
+    font-size: 0.86rem;
     font-weight: 700;
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     transition: all 0.2s ease;
     font-family: inherit;
     max-width: 100%;
+    white-space: nowrap;
 }
 
 .dropdown-text {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 350px;
+    max-width: 240px;
 }
 
 .dropdown-badge {
