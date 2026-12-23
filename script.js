@@ -120,13 +120,26 @@ function animateValue(id, start, end, duration, isFloat = false, suffix = '') {
     window.requestAnimationFrame(step);
 }
 
+let selectedYear = 2025;
+
 /**
  * Switch Year
  */
 function switchYear(year) {
+    selectedYear = year;
     document.querySelectorAll('.year-btn').forEach(btn => {
         btn.classList.remove('active');
         if (btn.innerText === year.toString()) btn.classList.add('active');
+    });
+
+    const exhDropdown = document.getElementById('exhibitions-dropdown');
+    if (exhDropdown) {
+        exhDropdown.style.display = (year === 2026) ? 'inline-block' : 'none';
+        if (year !== 2026) exhDropdown.classList.remove('open');
+    }
+
+    document.querySelectorAll('#residents-dropdown-content .has-img-icon').forEach(icon => {
+        icon.style.display = (year === 2026) ? 'inline-block' : 'none';
     });
 
     const data = dashboardData[year];
@@ -316,7 +329,7 @@ function openModal(name, icon, desc, imageUrl = null) {
     const imgWrap = document.getElementById('modal-image-wrap');
     const imgEl = document.getElementById('modal-image');
     if (imgWrap && imgEl) {
-        if (imageUrl) {
+        if (imageUrl && selectedYear === 2026) {
             imgEl.src = imageUrl;
             imgEl.alt = name;
             imgWrap.style.display = 'block';
